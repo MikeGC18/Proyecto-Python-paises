@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Filtrar països</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 40px;
+        }
+
+        h1,
+        h2 {
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            margin: 5px 10px 5px 0;
+            padding: 6px 8px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        button {
+            padding: 6px 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 3px;
+        }
+
+        button:hover {
+            background-color: #0b7dda;
+        }
+
+        p {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        p[style*="color:red"] {
+            color: red;
+        }
+
+        ul {
+            margin-top: 20px;
+            padding-left: 20px;
+            background-color: #fff;
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        li {
+            padding: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Filtrar països</h1>
+
+    <form method="POST">
+        <label>Variable:</label>
+        <select name="variable">
+            <option value="GDP">PIB (GDP)</option>
+            <option value="Population">Població</option>
+            <option value="Life expectancy">Esperança de vida</option>
+            <option value="Land Area(Km2)">Superfície total</option>
+        </select>
+
+        <label>Mínimo:</label>
+        <input type="number" name="minimo"><br><br>
+
+        <label>Máximo:</label>
+        <input type="number" name="maximo"><br><br>
+
+        <button>Filtrar</button>
+    </form>
+
+    {% if error %}
+    <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    {% if resultados %}
+    <h2>Països trobats:</h2>
+    <ul>
+        {% for pais in resultados %}
+        <li>{{ pais }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+
+</html>

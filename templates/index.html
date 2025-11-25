@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <title>País seleccionat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+
+        h1,
+        h2 {
+            color: #333;
+        }
+
+        select,
+        input,
+        button {
+            padding: 6px 10px;
+            margin: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Selecciona un país</h1>
+    <form method="POST">
+        <select name="country">
+            {% for pais in countries %}
+            <option value="{{ pais }}">{{ pais }}</option>
+            {% endfor %}
+        </select>
+        <button>Mostrar dades</button>
+    </form>
+
+    {% if dades %}
+    <h2>Dades del país:</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Clau</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for clau, valor in dades.items() %}
+            <tr>
+                <td>{{ clau }}</td>
+                <td>{{ valor }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</body>
+
+</html>
